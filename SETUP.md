@@ -1,10 +1,10 @@
 # Set up Research Paper Skills
 
-[Download the kit](https://github.com/NOORBAHADARDR/research-paper-skills/releases/download/v0.1.0/Research-skills-kit.zip) and extract it once. Review the instructions and scripts before using them. Choose one route for your app.
+[Download the kit](https://github.com/NOORBAHADARDR/research-paper-skills/releases/download/v0.1.1/Research-skills-kit.zip) and extract it once. Review the instructions and scripts before using them. Choose one route for your app.
 
 ## Try it without installing
 
-Attach [Research-workflows.txt](https://github.com/NOORBAHADARDR/research-paper-skills/releases/download/v0.1.0/Research-workflows.txt) to a chat that accepts text files. The same file is in the kit under `ChatGPT/`. In [ChatGPT Projects](https://help.openai.com/en/articles/10169521-projects-in-chatgpt) you can also add it as a project source. Send this instruction with one of the [fictional examples](https://github.com/NOORBAHADARDR/research-paper-skills#try-the-same-finding-two-ways).
+Attach [Research-workflows.txt](https://github.com/NOORBAHADARDR/research-paper-skills/releases/download/v0.1.1/Research-workflows.txt) to a chat that accepts text files. The same file is in the kit under `ChatGPT/`. In [ChatGPT Projects](https://help.openai.com/en/articles/10169521-projects-in-chatgpt) you can also add it as a project source. Send this instruction with one of the [fictional examples](https://github.com/NOORBAHADARDR/research-paper-skills#try-the-same-finding-two-ways).
 
 > Use Research-workflows.txt as the writing and figure guide for this request. Follow the supplied journal instructions. Tell me what you could verify and what still needs checking.
 
@@ -26,7 +26,7 @@ For example, a project installation for Codex has `.agents/skills/write-research
 
 Upload one skill at a time when the app and workspace support this feature. The outer kit contains several packages.
 
-- In [ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt), use the individual ZIP files in `ChatGPT/` if skill uploads are available. You can also download [writing](https://github.com/NOORBAHADARDR/research-paper-skills/releases/download/v0.1.0/write-research-paper.zip) and [figures](https://github.com/NOORBAHADARDR/research-paper-skills/releases/download/v0.1.0/create-research-figures.zip) separately.
+- In [ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt), use the individual ZIP files in `ChatGPT/` if skill uploads are available. You can also download [writing](https://github.com/NOORBAHADARDR/research-paper-skills/releases/download/v0.1.1/write-research-paper.zip) and [figures](https://github.com/NOORBAHADARDR/research-paper-skills/releases/download/v0.1.1/create-research-figures.zip) separately.
 - In [Gemini Apps](https://support.google.com/gemini/answer/18977944?hl=en), use the individual ZIP files in `Gemini/`. These put `SKILL.md` at the root. If imports are unavailable, try the text guide above.
 
 ## Reproduce the figure
