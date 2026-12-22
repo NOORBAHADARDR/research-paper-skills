@@ -1,0 +1,4 @@
+interface:
+  display_name: "Research Paper Writing"
+  short_description: "Choose review topics, design reviews, and write research papers"
+  default_prompt: "Use $write-research-paper to turn my notes and results into a manuscript that preserves my voice and flags unsupported claims."
