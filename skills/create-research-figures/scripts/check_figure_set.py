@@ -100,7 +100,7 @@ def scale(bar, result, width, raster_px, flag):
 def check(args):
     base = args.inventory.resolve().parent
     spec = read(args.inventory)
-    fields(spec, "panels caption_ids word", "inventory")
+    fields(spec, "panels expected_ids caption_ids word", "inventory")
     panels = spec.get("panels")
     if not isinstance(panels, list) or not panels:
         raise ValueError("Supply at least one panel")
@@ -231,6 +231,26 @@ def check(args):
 
     for key in sorted(prior.keys() - rows.keys()):
         issue("review", key, "Previously listed panel is absent")
+    if prior.keys() == rows.keys() and list(prior) != list(rows):
+        issue("review", "Panels", "Panel order differs from the previous report")
+    expected = spec.get("expected_ids")
+    if "expected_ids" in spec:
+        if (not isinstance(expected, list) or not expected
+                or any(not isinstance(i, str) or not i or i != i.strip() for i in expected)
+                or len(set(expected)) != len(expected)):
+            raise ValueError("Use a nonempty array of distinct expected_ids with no surrounding spaces")
+        planned = set(expected)
+        for key in sorted(planned - rows.keys()):
+            issue("correct", key, "Expected panel missing from panel list")
+        for key in sorted(rows.keys() - planned):
+            issue("review", key, "Panel outside the supplied expected IDs. Confirm scope")
+        if planned == rows.keys() and expected != list(rows):
+            issue("review", "Panels", "Panel order differs from the supplied plan")
+    if args.compare and old.get("expected_ids") and expected != old["expected_ids"]:
+        if expected is None:
+            issue("incomplete", "Panels", "Earlier report checked expected IDs. This one does not")
+        else:
+            issue("review", "Panels", "Expected IDs or their order changed. Confirm scope")
     if args.compare and old.get("caption_list_checked") and "caption_ids" not in spec:
         issue("incomplete", "Caption", "Earlier report included a caption comparison. This one does not")
     if "caption_ids" in spec:
@@ -239,11 +259,13 @@ def check(args):
             raise ValueError("Use an array of IDs transcribed from the caption")
         if len(set(refs)) != len(refs):
             issue("review", "Caption", "Repeated panel ID in supplied caption list. Check the references")
+        elif set(refs) == rows.keys() and refs != list(rows):
+            issue("review", "Caption", "Caption order differs from the panel list")
         for key in sorted(set(refs) ^ rows.keys()):
             issue("correct", key, "Missing from supplied caption list" if key in rows else "Missing from panel list")
     if "word" in spec and not mapped:
         issue("incomplete", "Word", "No drawing numbers supplied")
-    return dict(schema="figure-set-1", panels=rows, issues=issues,
+    return dict(schema="figure-set-1", panels=rows, issues=issues, expected_ids=expected,
                 caption_list_checked="caption_ids" in spec, compared=bool(prior),
                 unmapped_word_drawings=sorted(placements.keys() - mapped),
                 scope="Declared files and mappings only. Exact bytes, no search for crops or similar images. "

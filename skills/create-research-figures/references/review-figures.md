@@ -47,7 +47,13 @@ Mentoring,Marks,none,
 ```
 
 ```sh
-python3 -B scripts/evidence_map.py grid.csv map.svg --width-mm 121 --font-pt 9
+python3 -B scripts/evidence_map.py grid.csv map.svg --width-mm 121 --font-pt 9 \
+  --expected-row Tutorials --expected-row Mentoring \
+  --expected-column Attendance --expected-column Marks
 ```
+
+Without a fixed width the map starts at 85 mm for one or two columns, 100 mm for three, 121 mm for four and 156 mm for more. It allows extra room for headings and adjusts cell height to suit the column width. Check tall maps at the intended placement.
+
+Keep each CSV record on one line. For either axis, repeat its optional flag for every category in scope from the extraction plan. The helper stops on missing or unexpected labels. Without a separate list, an entire missing row or column can escape the grid check.
 
 Check every label and count against the source. For unknown study linkage, keep the affected cells pending. The reported distinct total covers only the IDs supplied in included cells.

@@ -77,6 +77,17 @@ async function main() {
   if (result.width !== pixels || Math.abs(result.density-ppi) > 1 || !result.density) {
     throw new Error('Output width or resolution did not match the request. Check SVG dimensions.');
   }
+  // Compare at actual raster size, allowing for pixel rounding. A mismatched
+  // viewport normally adds margins, but preserveAspectRatio="none" warps it.
+  if (box?.length === 4 && box[2] > 0 && box[3] > 0) {
+    const expected = result.width * box[3] / box[2];
+    if (Math.abs(result.height - expected) > Math.max(1, expected * .01)) {
+      if (/\bpreserveAspectRatio\s*=\s*["']\s*(?:defer\s+)?none\b/i.test(head)) {
+        throw new Error('The SVG stretches the viewBox to a different aspect ratio. Recompose the source or restore uniform scaling.');
+      }
+      console.error('The exported frame differs from the SVG viewBox. Inspect margins, cropping and printed type size.');
+    }
+  }
   await fs.writeFile(output, data);
   console.log(JSON.stringify({file:path.basename(output), width:result.width, height:result.height,
     intendedWidthMm:width, ppi:result.density, effectivePpi:result.width*25.4/width,

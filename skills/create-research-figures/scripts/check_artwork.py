@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read a raster file or main-body DOCX pictures locally and report their placed resolution."""
+"""Report placed resolution for rasters or main-body DOCX pictures and check Word proportions."""
 import argparse
 import hashlib
 import io
@@ -45,7 +45,9 @@ def inspect_pixels(blob, placement=None, minimum=None, check_ratio=True):
     flags=[]
     if placement:
         width,height=placement
-        height=height or width*h/w
+        measured_height=height is not None
+        if not measured_height:
+            height=width*h/w
         if not (width>0 and height>0):
             raise ValueError('Invalid placed dimensions')
         info['placed_mm']=[round(width,3),round(height,3)]
@@ -55,10 +57,20 @@ def inspect_pixels(blob, placement=None, minimum=None, check_ratio=True):
             info['effective_ppi']=[round(px,2),round(py,2)]
             if minimum and min(px,py)+1e-6 < minimum:
                 flags.append('Below requested resolution at placed size')
-            if abs(px/py-1)>0.01:
-                flags.append('Check aspect ratio against the source')
+            if measured_height:
+                # Compare width/height to the oriented pixel grid. Using px/py
+                # reverses the comparison and shifts the 1% review threshold.
+                source=w/h
+                placed=width/height
+                change=round(100*(placed/source-1),4) or 0.0
+                matching_height=round(width/source,3)
+                info.update(source_aspect_ratio=round(source,6), placed_aspect_ratio=round(placed,6),
+                            aspect_change_pct=change, proportional_height_mm=matching_height)
+                if abs(change)>1:
+                    flags.append(f'Check aspect ratio against the source. The width-to-height ratio changed '
+                                 f'by {change:+g}%. The proportional height at this width is {matching_height} mm')
         else:
-            flags.append('Check crop, rotation, or grouping manually. Resolution not inferred')
+            flags.append('Check crop, rotation, or grouping manually. Verify the picture fill. Resolution not inferred')
     return info,flags
 
 
@@ -97,8 +109,11 @@ def inspect_docx(path,minimum,thresholds=None):
             if not filename or filename.lower().endswith(('.emf','.wmf','.svg')):
                 row['review'].append('No supported embedded raster. External links were not opened')
                 continue
-            crops=dr.findall('.//a:srcRect',NS)
-            normal=not any(v not in ('0','0%') for c in crops for v in c.attrib.values())
+            # A crop or offset fill changes the portion of the frame occupied
+            # by the source pixels. A tile can place the same image many times.
+            rects=dr.findall('.//a:srcRect',NS)+dr.findall('.//a:fillRect',NS)
+            normal=not any(v not in ('0','0%') for rect in rects for v in rect.attrib.values())
+            normal=normal and dr.find('.//a:tile',NS) is None
             normal=normal and not any(e.get('rot','0')!='0' for e in dr.findall('.//a:xfrm',NS))
             normal=normal and dr.find('.//{*}grpSp') is None and dr.find('.//{*}wgp') is None
             try:

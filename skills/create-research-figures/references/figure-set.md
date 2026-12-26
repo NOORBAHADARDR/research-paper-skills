@@ -35,6 +35,7 @@ Run [the figure set checker](../scripts/check_figure_set.py) with Python 3.10+ a
 
 ```json
 {
+  "expected_ids": ["1A", "1B"],
   "caption_ids": ["1A", "1B"],
   "word": "paper.docx",
   "panels": [
@@ -48,7 +49,9 @@ Run [the figure set checker](../scripts/check_figure_set.py) with Python 3.10+ a
 }
 ```
 
-Omit optional checks that do not apply. Use Word drawing order from [the artwork checker](../scripts/check_artwork.py) and map whole pictures only. A caption list is a transcription, never a copy of the panel list made for convenience. Omit unsupported resolution thresholds. For calibrated imagery supply the observed label, independently measured horizontal bar length in pixels and calibration for this raster. Use an empty scale_bar object when evidence is missing. The optional length_um is a separately recorded source length. Tolerance defaults to zero pixels. Set it only with a measurement rationale. Verify anisotropic, transformed or composite images manually.
+For the panels in scope, take optional `expected_ids` from the manuscript plan or approved source in reading order. List the observed panels in artwork order and transcribe `caption_ids` separately. This catches a panel missing from both artwork and caption. Review order changes before renumbering. Without an independent list or baseline, a shared omission can pass.
+
+Omit optional checks that do not apply. Use Word drawing order from [the artwork checker](../scripts/check_artwork.py) and map whole pictures only. Omit unsupported resolution thresholds. For calibrated imagery supply the observed label, independently measured horizontal bar length in pixels and calibration for this raster. Use an empty scale_bar object when evidence is missing. The optional length_um is a separately recorded source length. Tolerance defaults to zero pixels. Set it only with a measurement rationale. Verify anisotropic, transformed or composite images manually.
 
 ```sh
 python3 -B scripts/check_figure_set.py project/panels.json --save project/first.json

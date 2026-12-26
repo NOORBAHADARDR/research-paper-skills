@@ -19,7 +19,7 @@ Everything posted here is public. Use fictional inputs or material you have perm
 
 ## What to check
 
-For changes to the citation tools, run `python3 -B -m unittest discover -s tests -v` from a checkout of the repository. The [offline tests](https://github.com/NOORBAHADARDR/research-paper-skills/tree/main/tests) use the Python standard library. They cover document structure, DOI metadata and report consistency. Exercise the corresponding research judgements with fictional evidence as well.
+For changes to the citation or figure tools, run `python3 -B -m unittest discover -s tests -v` from a checkout of the repository. The [offline tests](https://github.com/NOORBAHADARDR/research-paper-skills/tree/main/tests) cover document structure, DOI metadata, report comparison and figure layout. Run with Pillow and Node.js with sharp available for all image checks. Tests that need missing dependencies are marked as skipped. Exercise the corresponding research judgements with fictional evidence as well.
 
 | Change | Useful evidence |
 | --- | --- |

@@ -9,6 +9,12 @@ Start with the question the reader should be able to answer. Inspect the supplie
 
 Use [Journal composition](references/journals.md) before choosing the canvas, including for Nature, Science and Cell. Distinguish a style request from verified compliance. Check permissions, confidentiality and the venue's AI policy before using external services or generative illustration.
 
+## Account for what reaches the figure
+
+Before transforming supplied material, identify the expected panels, series, groups or evidence cells from the source and requested scope. Keep the original intact. Compare the final rendering with that independent list and check the values, units, denominators, uncertainty and missingness within each item. Matching totals or agreement between a figure and its own caption can hide a substitution. Check the effect of filters, joins, grouping, axis limits and export on what readers see.
+
+Keep a short record of material exclusions or combinations and their reasons. If a requested element is skipped, refused, redacted, truncated or unreadable, identify the gap and consequence using safe labels and counts where known. Avoid guessing the cause or filling a gap with zero. Deliver the supported parts, mark affected comparisons incomplete and flag what needs review separately from the caption. Disclose scientifically relevant exclusions in the figure or caption as appropriate.
+
 ## Keep titles outside the artwork
 
 By default, put no visible figure title, panel title or subtitle on the canvas. Apply this to plots, diagrams, review figures, graphical abstracts, BioRender work and supplements. Give multiple panels standalone bold uppercase letters **A**, **B**, **C** in reading order, preferably aligned at the upper left of each panel. Leave a single panel unlettered. Keep labels needed to read the data, including axes, units, legends, scale bars and scientific annotations.
@@ -28,6 +34,8 @@ For panel revisions, source comparisons, scale bars, FigSmith projects or submis
 Never invent points, group sizes, uncertainty, significance, scale bars, or experimental images. If a needed value is missing, complete the supported parts and identify the precise gap. A labelled draft layout can be useful when a figure cannot yet be drawn. Keep illustrative data separate from real findings.
 
 ## Make the figure usable
+
+Choose proportions from the evidence and final placement. Follow any specified journal or author dimensions. Otherwise start a simple plot at single-column width and give denser comparisons more room. Reflow labels, rearrange panels or split a long sequence before filling the page. Keep images, symbols and text in proportion. Preserve meaningful scales and calibrated geometry. Inspect the whole composition and each panel at the final size, including the actual export or manuscript copy.
 
 Match the manuscript's terminology and voice in captions, legends, annotations and alt text. Say what the reader can see and what the comparison measures. Distinguish the authors' interpretation from observed results. Avoid promotional claims and unnecessary em dashes (—) or en dashes (–) for emphasis or asides. Use direct labels and short sentences. Preserve meaningful ranges, established names, hyphens, minus signs and exact quotations. Apply the journal's specific conventions.
 

@@ -21,6 +21,12 @@ Choose the work the author requested. Combine modes only as needed.
 - **Critique a draft or respond to reviewers.** For peer review, submission checks, or point-by-point replies, use [Manuscript review](references/manuscript-review.md). Lead with the issue most likely to change the paper's conclusion. Keep review notes out of the manuscript.
 - **Create or revise figures.** For plots, BioRender illustrations, pathways, review maps, study flows, graphical abstracts or multi-panel figures, use the companion `$create-research-figures` skill when available. Supply the relevant data, units, source locations, intended width and journal rules. For revisions, include the previous figure and updated inputs when available. Reconcile changed panels with the text using [Manuscript review](references/manuscript-review.md). Keep confidential content within the authorised workspace. If working without it, use reproducible plots or editable diagrams, verify them against the sources, and supply a caption and alt text. Never simulate missing research evidence. For insertion alone, keep the supplied artwork intact.
 
+## Preserve the research record
+
+Keep the original intact. When revising or transferring evidence, compare the result with the supplied source, including after export. Check which claims, studies, citations and values survived. Equal totals can conceal substitutions or a lost qualifier. Preserve null results, contrary evidence, denominators, uncertainty and the link between each claim and its sources. For a summary, check the balance and meaning of the selected evidence. Ordinary copyedits need no separate log.
+
+If a requested item is skipped, refused, redacted, truncated or unreadable, disclose the affected scope and consequence in a separate author note, using safe identifiers and counts where known. Give a reason only when established. Distinguish authorised exclusions from processing gaps. Never silently replace missing content or present affected work as complete. Finish the supported parts and identify what needs review.
+
 ## Write within the evidence
 
 Keep the author's results distinct from prior work and from your interpretation. Separate completed work from plans. Never invent results, methods, quotations, citations, approvals, or author declarations. If essential information is missing, complete the supported parts and identify the smallest missing input that would change the text. A topic alone can support a question and outline. It cannot supply study findings.

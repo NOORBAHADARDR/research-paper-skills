@@ -17,6 +17,16 @@ def require(ok, message):
         raise ValueError(message)
 
 
+def read_record(path):
+    def distinct(pairs):
+        obj = {}
+        for key, value in pairs:
+            require(key not in obj, f'Repeated JSON field {key!r} in {path.name}')
+            obj[key] = value
+        return obj
+    return json.loads(path.read_text(encoding='utf-8-sig'), object_pairs_hook=distinct)
+
+
 def fields(obj, keys, context):
     require(isinstance(obj, dict), f'{context} must be an object')
     for k in keys.split():
@@ -180,8 +190,71 @@ def reconcile(audit):
         'unmatched_occurrences': sorted(unmatched), 'reference_flags': flags,
         'open_prior_findings': [k for k,h in history.items() if h['status']=='open'],
         'gaps': gaps, 'resume': audit.get('resume',''),
-        'limit': 'Counts describe the submitted ledger. Confirm completeness and scientific support independently.'
+        'limit': 'Inventory and counts describe the supplied record. Check coverage against the original manuscript and judge the evidence separately.'
     }
+
+
+def indexed_record(audit):
+    """Keep each claim's evidence separate even when claims share a marker."""
+    refs = {r['id']: r for r in audit['references']}
+    rows = {}
+    for label, entries in [('Entry', audit['references']), ('Prior finding', audit['history'])]:
+        for entry in entries:
+            rows[label, entry['id']] = entry
+    for unit in audit['units']:
+        rows['Unit', unit['id']] = {k:v for k,v in unit.items() if k != 'claims'}
+        for claim in unit['claims']:
+            values = {k:v for k,v in claim.items() if k != 'checks'}
+            links, checks = Counter(), Counter()
+            for check in claim['checks']:
+                key = check.get('ref')
+                ref = refs.get(key, {})
+                # A printed number may change while the work and version stay fixed.
+                if ref.get('identity') == 'confirmed':
+                    target = ['work', ref['work'], ref.get('version')]
+                elif key:
+                    target = ['entry', key]
+                else:
+                    target = ['source', check['source']]
+                links[json.dumps([check['type'], target], sort_keys=True)] += 1
+                checks[json.dumps(check, sort_keys=True)] += 1
+            rows['Claim', claim['id']] = dict(values, unit=unit['id'], links=links, checks=checks)
+    return rows
+
+
+def compare(previous, current):
+    """Compare validated ledgers. A difference calls for review, not a verdict."""
+    before, after = indexed_record(previous), indexed_record(current)
+    changes = []
+    if previous['scope'] != current['scope']:
+        changes.append('Scope changed. Confirm which items are comparable.')
+    for key in ('inventory', 'gaps', 'resume', 'methods', 'assessment'):
+        if previous.get(key) != current.get(key):
+            changes.append(f'Record · changed {key}')
+    for kind, key in sorted(before.keys() | after.keys()):
+        old, new = before.get((kind, key)), after.get((kind, key))
+        label = f'{kind} {key}'
+        if old is None or new is None:
+            changes.append(f'{label} · ' + ('added' if old is None else 'absent'))
+            continue
+        details = []
+        if kind == 'Claim':
+            for action, diff in [('absent',old['links']-new['links']), ('added',new['links']-old['links'])]:
+                for link, count in sorted(diff.items()):
+                    _, target = json.loads(link)
+                    name = ' · '.join(str(v) for v in target if v is not None)
+                    details.append(f'evidence link {action} · {name} (×{count})')
+        changed = sorted(k for k in old.keys() | new.keys()
+                         if (kind != 'Claim' or k != 'links')
+                         and (k not in old or k not in new or old[k] != new[k]))
+        if details and 'checks' in changed:
+            changed.remove('checks')
+            details.append('review source checks')
+        if changed:
+            details.append('changed ' + ', '.join(changed))
+        if details:
+            changes.append(' · '.join([label] + details))
+    return changes
 
 
 def table(name, headings, rows):
@@ -239,6 +312,8 @@ def render(audit, result):
     for h in audit['history']:
         history.append([details(h,'id'),details(h,'was'),details(h,'now'),details(h,'status','reason')])
     findings.sort(key=lambda row: {'critical':0,'major':1,'minor':2}.get(row[0].lower(),3))
+    changes = result.get('changes', [])
+    heading = 'Review changes before relying on coverage' if changes else 'Record comparison'
     return '\n'.join(['''<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Citation audit</title><style>
@@ -253,9 +328,12 @@ dt{font-size:.83rem;color:#37596b}dd{margin:0;font-weight:600}@media print{.filt
 </style><body><main><h1>Citation audit</h1>''',
             '<p>'+details(audit,'document','scope','assessment','methods')+'</p>',
             '<p>'+details(result,'limit')+'</p>',
+            '<p><strong>'+escape(heading)+'</strong> · '+details(result,'comparison')+'</p>'
+            if 'comparison' in result else '<p>No earlier record compared.</p>',
             '<p class="filter"><label>Filter tables <input type="search" id="q" placeholder="Claim, source ID, location or finding"></label> Totals always cover the full record.</p>',
+            table('Changes since earlier record','Item and change',[[show(v)] for v in changes]),
             table('Findings','Severity|Location|Judgement|Suggested repair',findings),
-            '<h2>Coverage</h2><dl>'+''.join('<div><dt>'+escape(k.replace('_',' ').capitalize())+'</dt><dd>'+show(v)+'</dd></div>' for k,v in result.items() if k not in ('limit','inspection_by_claim'))+'</dl>',
+            '<h2>Coverage in the supplied record</h2><dl>'+''.join('<div><dt>'+escape(k.replace('_',' ').capitalize())+'</dt><dd>'+show(v)+'</dd></div>' for k,v in result.items() if k not in ('limit','inspection_by_claim','comparison','changes'))+'</dl>',
             table('Claims and evidence','Location and wording|Claim|Citation or source|Inspection|Evidence|Claim decision',rows),
             table('Bibliography','Original entry|Work and version|Identity and metadata|Notices and search|Link',refs),
             table('Prior findings','ID|Previous label|Current label|Resolution',history),
@@ -275,20 +353,30 @@ for(const a of document.querySelectorAll('a[href^="#entry-"]')) a.addEventListen
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('record', type=Path)
+    p.add_argument('--compare', type=Path, help='review changes against an earlier audited JSON record')
     p.add_argument('--html', type=Path, help='new .html file, never overwrite an existing report')
     args = p.parse_args()
     try:
-        data = json.loads(args.record.read_text(encoding='utf-8-sig'))
+        data = read_record(args.record)
         result = reconcile(data)
+        if args.compare:
+            require(not args.record.samefile(args.compare), 'Use a separate earlier record')
+            previous = read_record(args.compare)
+            reconcile(previous)
+            changes = compare(previous, data)
+            result['changes'] = changes
+            status = f'Items to review: {len(changes)}.' if changes else 'Compared items match.'
+            result['comparison'] = f'Earlier record · {previous["document"]}. {status}'
         if args.html:
             require(args.html.suffix.lower()=='.html', 'Use a new .html destination')
             content = render(data, result)
             with args.html.open('x', encoding='utf-8') as fp:
                 fp.write(content)
         print(json.dumps(result, indent=2, ensure_ascii=False))
+        return 1 if result.get('changes') else 0
     except (OSError, ValueError, TypeError, AttributeError) as err:
         p.error(str(err))
 
 
 if __name__=='__main__':
-    main()
+    raise SystemExit(main())

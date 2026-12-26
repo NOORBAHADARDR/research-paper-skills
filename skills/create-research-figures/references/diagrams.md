@@ -29,6 +29,8 @@ Test a thumbnail at the publisher's display size, then read the full-size figure
 
 Sketch the panel order from the manuscript's argument. Align standalone bold letters at a consistent inset, clear of data, labels and scale bars. For a panel headed “B Agreement across sites (median ρ = …)”, keep only **B** as the panel identifier. Explain the comparison in caption part **(B)** and verify the median before using it. Keep “Spearman ρ” on the axis. Remove the unused heading band and rebalance gutters without crowding the panels.
 
+Check each panel independently of the outer frame. Two well-proportioned panels can form a wide figure. If a row of panels creates long empty connectors or forces type to shrink, try a grid or stack. In BioRender or another editor, rearrange elements on a resized canvas and keep the aspect ratio of each imported component locked. Compare the preview and final export.
+
 Give related panels aligned axes and comparable scales. If different scales are necessary, make the difference conspicuous. Explain each panel in the caption in reading order and define shared symbols once.
 
 Keep an editable master with distinct panels. For supplied photographs, scans, or microscopy, preserve original files and track source, crop, and transformations. Keep comparisons consistent. Never manufacture missing areas, selectively remove observations, or derive a scale bar without calibration. Mark joins or noncontiguous regions explicitly. Respect consent and de-identification requirements.

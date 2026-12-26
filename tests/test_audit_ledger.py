@@ -155,5 +155,97 @@ class LedgerTests(unittest.TestCase):
             self.assertEqual(src.read_bytes(),EXAMPLE.read_bytes())
 
 
+class ComparisonTests(unittest.TestCase):
+    def setUp(self):
+        self.base = ledger.read_record(EXAMPLE)
+        self.new = copy.deepcopy(self.base)
+        self.claims = self.new['units'][0]['claims']
+
+    def differences(self):
+        ledger.reconcile(self.base)
+        ledger.reconcile(self.new)
+        return ledger.compare(self.base, self.new)
+
+    def test_equal_totals_can_hide_a_missing_link(self):
+        self.claims[0]['checks'].pop()
+        before, after = map(ledger.reconcile, (self.base, self.new))
+        for key in ('sentences','objects','classified_items','citation_uses','identified_works'):
+            self.assertEqual(before[key],after[key])
+        self.assertEqual(before['inspection_by_claim']['A'],'partial')
+        self.assertEqual(after['inspection_by_claim']['A'],'complete')
+        self.assertEqual(len(self.differences()),1)
+        self.assertTrue(any('Claim A' in s and 'absent' in s and 'Report-5' in s
+                            for s in self.differences()))
+
+    def test_replaced_claim_and_changed_cell(self):
+        self.claims[1]['id'] = 'Z'
+        self.new['units'][-1]['text'] = 'Attendees analysed (n = 90)'
+        changes = self.differences()
+        self.assertIn('Claim B · absent',changes)
+        self.assertIn('Claim Z · added',changes)
+        self.assertIn('Unit T1 · changed text',changes)
+
+    def test_lost_finding_and_shortened_scope(self):
+        self.new['history'].clear()
+        self.new['units'].pop()
+        self.new['scope'] = 'Sentences only'
+        self.new['gaps'].clear()
+        changes = self.differences()
+        for expected in ['Prior finding F1 · absent','Unit T1 · absent','Claim F · absent','Record · changed gaps']:
+            self.assertIn(expected,changes)
+        self.assertTrue(any('Scope' in s for s in changes))
+
+    def test_work_renumbering_is_distinct_from_link_loss(self):
+        self.new['references'][1]['id'] = '9'
+        for c in self.claims:
+            c['checks'][1]['ref'] = '9'
+        changes = self.differences()
+        self.assertTrue(changes)
+        self.assertFalse(any('evidence link absent' in s for s in changes))
+        self.new['references'][1]['version'] = 'revised report'
+        self.assertEqual(sum('evidence link absent' in s for s in self.differences()),2)
+
+    def test_equal_count_source_swap_and_repeated_use(self):
+        self.claims[0]['checks'][1].update(ref='4',occurrence='C7')
+        changes = self.differences()
+        self.assertTrue(any('Report-4' in s and 'added' in s for s in changes))
+        self.assertTrue(any('Report-5' in s and 'absent' in s for s in changes))
+
+    def test_permutation_of_checks_does_not_hide_changed_evidence(self):
+        self.claims[0]['checks'].reverse()
+        self.new['references'].reverse()
+        self.assertEqual(self.differences(),[])
+        self.claims[0]['checks'][1]['locator'] = 'Table 3'
+        self.assertIn('Claim A · changed checks', self.differences())
+
+    def test_cli_status_read_only_and_escaped_comparison(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            before, after, report = (Path(tmp)/name for name in ['before.json','after.json','report.html'])
+            self.base['document'] = '<img src=x>'
+            before.write_text(json.dumps(self.base),encoding='utf-8')
+            after.write_bytes(before.read_bytes())
+            cmd = [sys.executable,'-B',str(SKILL/'scripts/audit_ledger.py'),str(after),'--compare',str(before)]
+            self.assertEqual(json.loads(subprocess.check_output(cmd))['changes'],[])
+            self.claims[0]['checks'].pop()
+            after.write_text(json.dumps(self.new),encoding='utf-8')
+            inputs = [p.read_bytes() for p in (before,after)]
+            run = subprocess.run(cmd+['--html',str(report)],capture_output=True)
+            self.assertEqual(run.returncode,1)
+            self.assertTrue(json.loads(run.stdout)['changes'])
+            html = report.read_text(encoding='utf-8')
+            self.assertIn('evidence link absent',html)
+            self.assertNotIn('<img src=x>',html)
+            self.assertIn('&lt;img src=x&gt;',html)
+            self.assertEqual(inputs,[p.read_bytes() for p in (before,after)])
+            self.assertEqual(subprocess.run(cmd[:-1]+[str(after)],capture_output=True).returncode,2)
+
+    def test_duplicate_json_field_rejected_before_silent_overwrite(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp)/'duplicate.json'
+            src.write_text('{"record":{"checks":[1],"checks":[]}}',encoding='utf-8')
+            with self.assertRaisesRegex(ValueError,'Repeated JSON field'):
+                ledger.read_record(src)
+
+
 if __name__=='__main__':
     unittest.main()

@@ -2,7 +2,9 @@
 
 ## Decide the final size first
 
-Use the journal's requirements for the specific figure type and submission stage. Check width, height, fonts, colour space, file type, and resolution at final size. If none are specified, select a width appropriate to the intended placement. A 156 mm figure fits the 159.2 mm text area of the author's default A4 Word document. Recompose crowded figures for narrower columns.
+Use the journal's requirements for the specific figure type and submission stage. Check width, height, fonts, colour space, file type and resolution at final size. Without a set width, try 85 mm for a simple plot, 100 or 121 mm for several comparisons and up to 156 mm for a dense figure within the default A4 text area. These are starting points. A long timeline or a narrow column of estimates may justify different proportions.
+
+Distinguish a sparse layout from distortion. If the shape matches the source but the figure feels stretched, compare a more compact layout at the same type size. Rebuild axes and label placement, keep the data limits and preserve comparable scales. If the shape changed after export, restore proportional scaling and check circles, text, scale bars and the source frame. Specify one dimension when resizing. When both dimensions are fixed, recompose within the frame. Avoid filling a box by pulling the artwork sideways, trimming evidence or adding large empty margins.
 
 Use a plain background, consistent lettering, and strong contrast. Start with 9–11 pt labels at the intended width, then inspect the result. Match manuscript typography where appropriate. For full APA figure formatting, follow the [APA figure guide](https://apastyle.apa.org/style-grammar-guidelines/tables-figures/figures), including 8–14 pt sans serif text within the artwork. The author's APA 7 citation preference alone does not change the figure layout.
 
@@ -26,7 +28,7 @@ node scripts/export_svg.cjs Figure1.svg Figure1.png 85 600 8
 node scripts/export_svg.cjs Figure1.svg Figure1.tiff 85 600 8
 ```
 
-The helper takes self-contained vector SVGs with available fonts and makes a white-background sRGB PNG or lossless TIFF. Use a suitable native exporter for photographs, linked images, transparent backgrounds, other colour spaces, or complex effects. Check the printed dimensions, tick labels, and font rendering. Visually compare exported files with the master.
+The helper takes self-contained vector SVGs with available fonts and makes a white-background sRGB PNG or lossless TIFF. The renderer checks the output frame against the root viewBox and rejects a material mismatch with nonuniform root scaling. Check internal transforms, nested artwork and any margins separately. Use a suitable native exporter for photographs, linked images, transparent backgrounds, other colour spaces, or complex effects. Check the printed dimensions, tick labels, and font rendering. Visually compare exported files with the master.
 
 The type check estimates the physical size of simple, untransformed SVG text with numeric font sizes. It reports the smallest positioned script separately. An explicit minimum applies to both the main type and scripts. With no explicit minimum it warns about small scripts and checks base type against 8 pt or a smaller supported master setting. If shrinking fails, regenerate at the intended width. For paths, transformed text or inherited styles, inspect the actual render. Check the smallest type visually, including any script exceptions specified by the journal.
 
@@ -37,13 +39,15 @@ Keep a brief record linking each panel to its analysis and export. Use [Checking
 Use [check_artwork.py](../scripts/check_artwork.py) with Python and Pillow from the skill directory. Substitute the actual width and required minimum in these examples. Without a verified threshold, omit `--min-ppi` and report the measured resolution.
 
 ```sh
-python3 scripts/check_artwork.py Figure1.png --width-mm 156 --min-ppi 600
+python3 scripts/check_artwork.py Figure1.png --width-mm 85 --min-ppi 600
 python3 scripts/check_artwork.py paper.docx --min-ppi 600
 ```
 
 The checker reads local raster files or embedded main-body Word pictures. It gives image dimensions, file properties, and a content fingerprint. Identical fingerprints confirm that the embedded bytes match the export. If they differ, investigate re-encoding or replacement before drawing conclusions. Word drawing numbers indicate document order and can differ from caption numbers.
 
 Inspect each review flag. The tool uses the stored size of ordinary Word pictures. It flags missing descriptions, unexpected stretching, and insufficient effective resolution. A file tagged 600 dpi can print at 300 ppi if placed at twice its intended width. Where limits differ by figure type, compare each figure with its own threshold. Review charts, vectors, complex crops, groups, external links, and other unsupported artwork manually. A metadata check cannot judge whether alt text is useful, an image was previously upscaled, or a graph represents the evidence accurately.
+
+For an ordinary embedded raster the checker compares the placed width-to-height ratio with the oriented pixel dimensions. It flags a change greater than 1% for review and gives the proportional height at the stored width. A positive percentage indicates a wider shape. The tolerance is a diagnostic choice. A width-only check cannot detect stretching. Verify crops, rotations, groups, tiling and offset fills manually.
 
 Review the final render at the actual size. Check Word mirroring, missing or generic descriptions, readability and orientation even when the embedded image matches the original. If category colours merge in grayscale, add a different marker, line pattern or direct label. Check that this distinction survives reduction and that the legend still matches the marks. For a transparent image check it against its actual page background.
 

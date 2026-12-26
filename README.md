@@ -1,8 +1,8 @@
 # Research Paper Skills
 
-Two AI skills for researchers who want to check what a manuscript claims, what its sources support and what its figures show.
+Two AI skills for researchers who want to check what a manuscript claims, what its sources support and what its figures show. [Setup instructions](SETUP.md) cover ChatGPT, Codex, Gemini, Antigravity and Claude Code. Available tools vary by platform.
 
-**[Download v0.2.0](https://github.com/NOORBAHADARDR/research-paper-skills/releases/download/v0.2.0/Research-skills-kit.zip)** · [Set up your app](SETUP.md) · [Cite this project](CITATION.cff) · [Contribute](CONTRIBUTING.md) · **[Leave feedback](https://github.com/NOORBAHADARDR/research-paper-skills/issues/1)**
+**[Download v0.2.1](https://github.com/NOORBAHADARDR/research-paper-skills/releases/download/v0.2.1/Research-skills-kit.zip)** · [Set up your app](SETUP.md) · [Cite this project](CITATION.cff) · [Contribute](CONTRIBUTING.md) · **[Leave feedback](https://github.com/NOORBAHADARDR/research-paper-skills/issues/1)**
 
 I’d like to hear from researchers, students and reviewers. Try one of the examples below and leave a comment about the first thing you would keep or change. A sentence or two is enough.
 
@@ -11,7 +11,17 @@ I’d like to hear from researchers, students and reviewers. Try one of the exam
 | [Write a research paper](skills/write-research-paper/SKILL.md) | Design a review. Draft an abstract in your voice. Audit every citation against its claim. Prepare a Word manuscript. |
 | [Create research figures](skills/create-research-figures/SKILL.md) | Turn supplied estimates into an editable plot. Plan a review diagram. Check labels, uncertainty, captions and accessibility. |
 
-## New in v0.2.0 · Citation audits
+## New in v0.2.1
+
+A revised audit can look more complete even when a check has disappeared. In the fictional example below, two claims cite the same two reports. Remove the link between the first claim and the unread report. The number of claims and citation uses stays the same, yet the first claim now appears fully checked.
+
+- **Compare citation audits.** See which claims, values, source links and earlier findings changed or disappeared. Review the differences against the manuscript. [Try the comparison](SETUP.md#compare-two-audits).
+- **Check what reached the figure.** Compare panels, plotted groups and evidence map categories with an independent plan. Report missing or altered material and explain intentional exclusions. A missing panel can escape notice if the caption omits it too.
+- **Fit the figure to the evidence.** Simple plots start at single-column width. Denser plots can use more space. The Word checker flags changes in image proportions and suggests the height that preserves the original shape. [See the example](#2-can-a-reader-see-the-uncertainty).
+
+These checks depend on the supplied sources. Two versions can share the same omission. Always compare the final output with the original evidence.
+
+## Citation audits
 
 Can a genuine paper be the wrong citation? A real DOI can point to a different paper, and a correctly identified paper can support just one clause of a sentence. The [citation audit guide](skills/write-research-paper/references/citation-audit.md) checks each use and records which evidence was actually inspected.
 
@@ -25,13 +35,13 @@ Can a genuine paper be the wrong citation? A real DOI can point to a different p
 
 > Audit this sentence without editing it. “Workshop attendees submitted earlier and received higher marks [4–5].” Report 4 measured submission times only and found earlier submissions among attendees. Report 5 is available only as a catalogue record. Use only this information. Which claim can stand, what did you check and what is still needed?
 
-The timing comparison has support. The marks claim remains unverified. A missing report tells us nothing about the direction of the effect. [Run a larger example](SETUP.md#try-the-citation-audit) with the [fictional audit record](skills/write-research-paper/assets/citation-audit-example.json) to see the difference between a supported claim and complete inspection.
+Report 4 supports the timing comparison. The marks claim remains unverified. A missing report tells us nothing about the direction of the effect. [Run a larger example](SETUP.md#try-the-citation-audit) with the [fictional audit record](skills/write-research-paper/assets/citation-audit-example.json) to see the difference between a supported claim and complete inspection.
 
 Standalone audits are read-only by default. The optional tools screen Word files, compare DOI metadata and turn recorded judgements into a filterable HTML report. They work locally by default. Online DOI lookup is opt-in. Live EndNote regeneration, source interpretation and submission decisions require separate checks.
 
 ## Try the same finding two ways
 
-Use the [text guide](https://github.com/NOORBAHADARDR/research-paper-skills/releases/download/v0.2.0/Research-workflows.txt) as an attachment in a chat, or install the skills using the [setup guide](SETUP.md). Start with this fictional university study. You can try either prompt on its own.
+Use the [text guide](https://github.com/NOORBAHADARDR/research-paper-skills/releases/download/v0.2.1/Research-workflows.txt) as an attachment in a chat, or install the skills using the [setup guide](SETUP.md). Start with this fictional university study. You can try either prompt on its own.
 
 ### 1. Does the abstract overstate the result?
 
@@ -41,7 +51,7 @@ A useful revision distinguishes the 20% and 30% observed rates from the adjusted
 
 ### 2. Can a reader see the uncertainty?
 
-> Follow the research figures guide. Draw an editable interval plot for late submission among workshop attendees versus nonattendees. The adjusted risk ratio is 0.86 with a 95% confidence interval of 0.61 to 1.21. Use a logarithmic axis, show the reference value and supply a separate caption and alt text. If you cannot render the plot, give me reproducible plotting instructions.
+> Follow the research figures guide. Draw a compact, editable interval plot for late submission among workshop attendees versus nonattendees. The adjusted risk ratio is 0.86 with a 95% confidence interval of 0.61 to 1.21. Use a logarithmic axis, show the reference value and supply a separate caption and alt text. If you cannot render the plot, give me reproducible plotting instructions.
 
 ![The adjusted risk ratio of 0.86 is below 1, and its 95% confidence interval from 0.61 to 1.21 crosses 1.](examples/workshop.svg)
 
@@ -67,7 +77,7 @@ The reference files credit the reporting standards and projects that informed th
 
 Noor Bahadar created Research Paper Skills. If you use these skills in your research, a paper or a course, please cite the version you used. Scholarly citation is voluntary. GitHub’s **Cite this repository** option uses [CITATION.cff](CITATION.cff) to provide APA and BibTeX citations.
 
-> Bahadar, N. (2026). *Research Paper Skills* (Version 0.2.0) [Computer software]. GitHub. [https://github.com/NOORBAHADARDR/research-paper-skills/releases/tag/v0.2.0](https://github.com/NOORBAHADARDR/research-paper-skills/releases/tag/v0.2.0)
+> Bahadar, N. (2026). *Research Paper Skills* (Version 0.2.1) [Computer software]. GitHub. [https://github.com/NOORBAHADARDR/research-paper-skills/releases/tag/v0.2.1](https://github.com/NOORBAHADARDR/research-paper-skills/releases/tag/v0.2.1)
 
 ## Licence and contributions
 

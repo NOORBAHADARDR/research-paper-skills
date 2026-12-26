@@ -1,10 +1,10 @@
 # Set up Research Paper Skills
 
-[Download the kit](https://github.com/NOORBAHADARDR/research-paper-skills/releases/download/v0.2.0/Research-skills-kit.zip) and extract it once. Review the instructions and scripts before using them. Choose one route for your app.
+[Download the kit](https://github.com/NOORBAHADARDR/research-paper-skills/releases/download/v0.2.1/Research-skills-kit.zip) and extract it once. Review the instructions and scripts before using them. Choose one route for your app.
 
 ## Try it without installing
 
-Attach [Research-workflows.txt](https://github.com/NOORBAHADARDR/research-paper-skills/releases/download/v0.2.0/Research-workflows.txt) to a chat that accepts text files. The same file is in the kit under `ChatGPT/`. In [ChatGPT Projects](https://help.openai.com/en/articles/10169521-projects-in-chatgpt) you can also add it as a project source. Send this instruction with one of the [fictional examples](https://github.com/NOORBAHADARDR/research-paper-skills#try-the-same-finding-two-ways).
+Attach [Research-workflows.txt](https://github.com/NOORBAHADARDR/research-paper-skills/releases/download/v0.2.1/Research-workflows.txt) to a chat that accepts text files. The same file is in the kit under `ChatGPT/`. In [ChatGPT Projects](https://help.openai.com/en/articles/10169521-projects-in-chatgpt) you can also add it as a project source. Send this instruction with one of the [fictional examples](https://github.com/NOORBAHADARDR/research-paper-skills#try-the-same-finding-two-ways).
 
 > Use Research-workflows.txt as the writing and figure guide for this request. Follow the supplied journal instructions. Tell me what you could verify and what still needs checking.
 
@@ -26,7 +26,7 @@ For example, a project installation for Codex has `.agents/skills/write-research
 
 Upload one skill at a time when the app and workspace support this feature. The outer kit contains several packages.
 
-- In [ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt), use the individual ZIP files in `ChatGPT/` if skill uploads are available. You can also download [writing](https://github.com/NOORBAHADARDR/research-paper-skills/releases/download/v0.2.0/write-research-paper.zip) and [figures](https://github.com/NOORBAHADARDR/research-paper-skills/releases/download/v0.2.0/create-research-figures.zip) separately.
+- In [ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt), use the individual ZIP files in `ChatGPT/` if skill uploads are available. You can also download [writing](https://github.com/NOORBAHADARDR/research-paper-skills/releases/download/v0.2.1/write-research-paper.zip) and [figures](https://github.com/NOORBAHADARDR/research-paper-skills/releases/download/v0.2.1/create-research-figures.zip) separately.
 - In [Gemini Apps](https://support.google.com/gemini/answer/18977944?hl=en), use the individual ZIP files in `Gemini/`. These put `SKILL.md` at the root. If imports are unavailable, try the text guide above.
 
 ## Try the citation audit
@@ -54,15 +54,42 @@ Use a UTF-8 CSV with `id,title,doi` and optional `year,first_author`. Use the fi
 
 The DOCX screen checks selected English author–year citations, bracketed numeric ranges, linked notes, temporary EndNote markers, cached fields and revision markup. Verify the intended Word view, automatic numbering, manager links, complex layouts, embedded artwork and separate supplements manually. For a text-only chat, request a table and explicit coverage limits. See [audit guidance](skills/write-research-paper/references/citation-audit.md).
 
+## Compare two audits
+
+Use two records from the same project and retain stable unit and claim IDs. Keep the earlier record intact. To try this with the fictional example, run the following snippet in a Python session from the root of the source repository. It creates a new file with one source check deliberately omitted.
+
+```python
+import json
+from pathlib import Path
+
+original = Path("skills/write-research-paper/assets/citation-audit-example.json")
+revised = json.loads(original.read_text(encoding="utf-8"))
+revised["units"][0]["claims"][0]["checks"].pop(1)
+with Path("workshop-revised.json").open("x", encoding="utf-8") as handle:
+    json.dump(revised, handle, ensure_ascii=False, indent=2)
+```
+
+Then run this command in a terminal.
+
+```sh
+python3 skills/write-research-paper/scripts/audit_ledger.py workshop-revised.json --compare skills/write-research-paper/assets/citation-audit-example.json --html workshop-changes.html
+```
+
+The report should flag the missing link from claim A to Report 5. Six evidence checks became five. The number of claims that appear fully inspected rose from two to three without new evidence. Exit 1 means review the changes. Exit 2 means the comparison failed. Exit 0 indicates a successful check with no differences detected in the compared items. A single-record check cannot tell you what was left out of a revision.
+
 ## Reproduce the figure
 
 With Python 3.10 or later, run this command from the root of the source repository. The demo uses the Python standard library and the bundled label helper. It writes a new SVG in the current directory.
 
 ```sh
-python3 skills/create-research-figures/scripts/interval_plot.py examples/workshop.csv workshop-demo.svg --axis "Adjusted risk ratio for late submission" --interval "95% CI" --ticks 0.5 0.7 1 1.4 2 --null 1 --measure ratio --log --width-mm 150 --font "Arial, Helvetica, sans-serif"
+python3 skills/create-research-figures/scripts/interval_plot.py examples/workshop.csv workshop-demo.svg --axis "Adjusted risk ratio for late submission" --interval "95% CI" --ticks 0.5 0.7 1 1.4 2 --null 1 --measure ratio --log --font "Arial, Helvetica, sans-serif"
 ```
 
-Compare the output with the [example SVG](https://github.com/NOORBAHADARDR/research-paper-skills/blob/main/examples/workshop.svg). The vertical reference line should be at 1. The point should lie to its left, and the interval should cross it. The program plots the values supplied in the CSV. It does not fit a statistical model.
+Compare the output with the [example SVG](https://github.com/NOORBAHADARDR/research-paper-skills/blob/main/examples/workshop.svg). The one-row example is 85 mm wide and about 44.2 mm high. The vertical reference line should be at 1. The point should lie to its left, and the interval should cross it. The program plots the values supplied in the CSV. It does not fit a statistical model.
+
+For an explicit placement, supply `--width-mm` and check the finished artwork at that size. Without it, the plot and map helpers choose a width based on the number of series or columns and the space needed for labels. Both expect one CSV record per line.
+
+To check coverage, take the expected items from an independent plan. Repeat `--expected-label` for each interval series, or `--expected-row` and `--expected-column` for an [evidence map](skills/create-research-figures/references/review-figures.md). Missing or unexpected labels stop those exports. For assembled artwork, provide `expected_ids` in the [panel inventory](skills/create-research-figures/references/figure-set.md). For Word, check [placed image proportions](skills/create-research-figures/references/delivery.md). Review the rendered page as well.
 
 ## Optional tools
 

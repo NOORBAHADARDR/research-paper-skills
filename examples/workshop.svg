@@ -1,27 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 425.19685 93.4950" width="150mm" height="32.98296mm" data-plot="interval" data-min-pt="10" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240.94488 125.3000" width="85mm" height="44.20306mm" data-plot="interval" data-min-pt="9.5" role="img" aria-labelledby="title description">
 <title id="title">Adjusted risk ratio for late submission (log scale)</title><desc id="description">Attendees vs nonattendees, 0.86 (95% CI 0.61 to 1.21)</desc>
 <rect width="100%" height="100%" fill="white"/>
 <g font-family="Arial, Helvetica, sans-serif" fill="#111111">
 <g id="estimate-1">
-<text x="8.0000" y="13.860" text-anchor="start" font-weight="bold" font-size="10.5">Attendees vs nonattendees</text>
-<text x="417.1968" y="13.860" text-anchor="end" font-weight="normal" font-size="10.5">0.86 (95% CI 0.61 to 1.21)</text>
-<line x1="212.5984" y1="24.810" x2="212.5984" y2="42.810" stroke="#59626b" stroke-width="0.9" stroke-dasharray="3 2"/>
-<line x1="75.2529" y1="33.810" x2="265.5643" y2="33.810" stroke="#086762" stroke-width="1.5"/>
-<line x1="75.2529" y1="29.810" x2="75.2529" y2="37.810" stroke="#086762" stroke-width="1.15"/>
-<line x1="265.5643" y1="29.810" x2="265.5643" y2="37.810" stroke="#086762" stroke-width="1.15"/>
-<circle cx="170.6907" cy="33.810" r="4.095" fill="#086762" stroke="white" stroke-width="0.6"/>
+<text x="12.0000" y="16.700" text-anchor="start" font-weight="bold" font-size="10">Attendees vs nonattendees</text>
+<text x="12.0000" y="29.900" text-anchor="start" font-weight="normal" font-size="10">0.86 (95% CI 0.61 to 1.21)</text>
+<line x1="120.4724" y1="44.900" x2="120.4724" y2="62.900" stroke="#59626b" stroke-width="0.9" stroke-dasharray="3 2"/>
+<line x1="43.1187" y1="53.900" x2="150.3031" y2="53.900" stroke="#086762" stroke-width="1.5"/>
+<line x1="43.1187" y1="49.900" x2="43.1187" y2="57.900" stroke="#086762" stroke-width="1.15"/>
+<line x1="150.3031" y1="49.900" x2="150.3031" y2="57.900" stroke="#086762" stroke-width="1.15"/>
+<circle cx="96.8698" cy="53.900" r="3.900" fill="#086762" stroke="white" stroke-width="0.6"/>
 </g>
 <g id="axis">
-<line x1="20.0000" y1="52.810" x2="405.1968" y2="52.810" stroke="#323a40" stroke-width="0.8"/>
-<line x1="20.0000" y1="52.810" x2="20.0000" y2="55.810" stroke="#323a40" stroke-width="0.8"/>
-<text x="20.0000" y="67.810" text-anchor="middle" font-weight="normal" font-size="10">0.5</text>
-<line x1="113.4924" y1="52.810" x2="113.4924" y2="55.810" stroke="#323a40" stroke-width="0.8"/>
-<text x="113.4924" y="67.810" text-anchor="middle" font-weight="normal" font-size="10">0.7</text>
-<line x1="212.5984" y1="52.810" x2="212.5984" y2="55.810" stroke="#323a40" stroke-width="0.8"/>
-<text x="212.5984" y="67.810" text-anchor="middle" font-weight="normal" font-size="10">1</text>
-<line x1="306.0909" y1="52.810" x2="306.0909" y2="55.810" stroke="#323a40" stroke-width="0.8"/>
-<text x="306.0909" y="67.810" text-anchor="middle" font-weight="normal" font-size="10">1.4</text>
-<line x1="405.1968" y1="52.810" x2="405.1968" y2="55.810" stroke="#323a40" stroke-width="0.8"/>
-<text x="405.1968" y="67.810" text-anchor="middle" font-weight="normal" font-size="10">2</text>
-<text x="212.5984" y="86.670" text-anchor="middle" font-weight="normal" font-size="10.5">Adjusted risk ratio for late submission (log scale)</text>
+<line x1="12.0000" y1="72.900" x2="228.9449" y2="72.900" stroke="#323a40" stroke-width="0.8"/>
+<line x1="12.0000" y1="72.900" x2="12.0000" y2="75.900" stroke="#323a40" stroke-width="0.8"/>
+<text x="12.0000" y="87.400" text-anchor="middle" font-weight="normal" font-size="9.5">0.5</text>
+<line x1="64.6554" y1="72.900" x2="64.6554" y2="75.900" stroke="#323a40" stroke-width="0.8"/>
+<text x="64.6554" y="87.400" text-anchor="middle" font-weight="normal" font-size="9.5">0.7</text>
+<line x1="120.4724" y1="72.900" x2="120.4724" y2="75.900" stroke="#323a40" stroke-width="0.8"/>
+<text x="120.4724" y="87.400" text-anchor="middle" font-weight="normal" font-size="9.5">1</text>
+<line x1="173.1279" y1="72.900" x2="173.1279" y2="75.900" stroke="#323a40" stroke-width="0.8"/>
+<text x="173.1279" y="87.400" text-anchor="middle" font-weight="normal" font-size="9.5">1.4</text>
+<line x1="228.9449" y1="72.900" x2="228.9449" y2="75.900" stroke="#323a40" stroke-width="0.8"/>
+<text x="228.9449" y="87.400" text-anchor="middle" font-weight="normal" font-size="9.5">2</text>
+<text x="120.4724" y="105.600" text-anchor="middle" font-weight="normal" font-size="10">Adjusted risk ratio for late submission</text>
+<text x="120.4724" y="118.800" text-anchor="middle" font-weight="normal" font-size="10">(log scale)</text>
 </g></g></svg>
