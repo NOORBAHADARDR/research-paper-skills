@@ -1,10 +1,10 @@
 # Set up Research Paper Skills
 
-[Download the kit](https://github.com/NOORBAHADARDR/research-paper-skills/releases/download/v0.1.1/Research-skills-kit.zip) and extract it once. Review the instructions and scripts before using them. Choose one route for your app.
+[Download the kit](https://github.com/NOORBAHADARDR/research-paper-skills/releases/download/v0.2.0/Research-skills-kit.zip) and extract it once. Review the instructions and scripts before using them. Choose one route for your app.
 
 ## Try it without installing
 
-Attach [Research-workflows.txt](https://github.com/NOORBAHADARDR/research-paper-skills/releases/download/v0.1.1/Research-workflows.txt) to a chat that accepts text files. The same file is in the kit under `ChatGPT/`. In [ChatGPT Projects](https://help.openai.com/en/articles/10169521-projects-in-chatgpt) you can also add it as a project source. Send this instruction with one of the [fictional examples](https://github.com/NOORBAHADARDR/research-paper-skills#try-the-same-finding-two-ways).
+Attach [Research-workflows.txt](https://github.com/NOORBAHADARDR/research-paper-skills/releases/download/v0.2.0/Research-workflows.txt) to a chat that accepts text files. The same file is in the kit under `ChatGPT/`. In [ChatGPT Projects](https://help.openai.com/en/articles/10169521-projects-in-chatgpt) you can also add it as a project source. Send this instruction with one of the [fictional examples](https://github.com/NOORBAHADARDR/research-paper-skills#try-the-same-finding-two-ways).
 
 > Use Research-workflows.txt as the writing and figure guide for this request. Follow the supplied journal instructions. Tell me what you could verify and what still needs checking.
 
@@ -26,8 +26,33 @@ For example, a project installation for Codex has `.agents/skills/write-research
 
 Upload one skill at a time when the app and workspace support this feature. The outer kit contains several packages.
 
-- In [ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt), use the individual ZIP files in `ChatGPT/` if skill uploads are available. You can also download [writing](https://github.com/NOORBAHADARDR/research-paper-skills/releases/download/v0.1.1/write-research-paper.zip) and [figures](https://github.com/NOORBAHADARDR/research-paper-skills/releases/download/v0.1.1/create-research-figures.zip) separately.
+- In [ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt), use the individual ZIP files in `ChatGPT/` if skill uploads are available. You can also download [writing](https://github.com/NOORBAHADARDR/research-paper-skills/releases/download/v0.2.0/write-research-paper.zip) and [figures](https://github.com/NOORBAHADARDR/research-paper-skills/releases/download/v0.2.0/create-research-figures.zip) separately.
 - In [Gemini Apps](https://support.google.com/gemini/answer/18977944?hl=en), use the individual ZIP files in `Gemini/`. These put `SKILL.md` at the root. If imports are unavailable, try the text guide above.
+
+## Try the citation audit
+
+Start with the [fictional audit record](skills/write-research-paper/assets/citation-audit-example.json). The following commands use Python 3.10 or later and the standard library. Run from the root of the source repository. Use a new output filename for each report.
+
+```sh
+python3 skills/write-research-paper/scripts/audit_ledger.py skills/write-research-paper/assets/citation-audit-example.json --html workshop-audit.html
+```
+
+Open `workshop-audit.html` locally. Search for `higher marks` or `F1`. You should see five claims requiring evidence, with two complete checks, two partial checks and one unchecked claim. Two printed groups account for three citation uses. The ledger counts the supplied decisions. Verify them against the manuscript and original sources.
+
+**For your own paper**, ask the writing skill to create a fresh audit record in the same format. Supply only materials you may share in that environment.
+
+> Perform a read-only citation audit. Check every claim in the supplied text against the permitted sources. Include a linked bibliography, separate identity and evidence decisions, a list of missing material and a restart point. Return the completed JSON record and a searchable report where supported. Leave the source documents untouched.
+
+These optional commands print private results to standard output. Substitute your own local paths.
+
+```sh
+python3 skills/write-research-paper/scripts/check_word_refs.py paper.docx
+python3 skills/write-research-paper/scripts/check_doi_metadata.py refs.csv --records crossref.json
+```
+
+Use a UTF-8 CSV with `id,title,doi` and optional `year,first_author`. Use the first author's family name. Supply a saved Crossref work response or list of records. Only the optional `--online` mode contacts Crossref. Use it in place of `--records crossref.json` only when external lookup is permitted and the DOI column contains public identifiers. Keep private text, results and documents out of GitHub issues.
+
+The DOCX screen checks selected English author–year citations, bracketed numeric ranges, linked notes, temporary EndNote markers, cached fields and revision markup. Verify the intended Word view, automatic numbering, manager links, complex layouts, embedded artwork and separate supplements manually. For a text-only chat, request a table and explicit coverage limits. See [audit guidance](skills/write-research-paper/references/citation-audit.md).
 
 ## Reproduce the figure
 

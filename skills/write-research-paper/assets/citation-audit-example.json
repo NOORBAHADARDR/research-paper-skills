@@ -1,0 +1,213 @@
+{
+  "document": "Fictional workshop excerpt · revision 2",
+  "scope": "Four sentences, one table cell and the supplied bibliography. Fictional evidence for demonstration only.",
+  "inventory": "complete",
+  "gaps": [
+    "Full text of report 5 is missing. No source was supplied for the claim about costs."
+  ],
+  "resume": "Obtain report 5 and check whether it measured marks. Locate the cost comparison or remove that claim.",
+  "references": [
+    {
+      "id": "4",
+      "entry": "[4] Vale. Assignment timing. 2025. Fictional course report.",
+      "work": "Report-4",
+      "identity": "confirmed",
+      "metadata": "consistent",
+      "record": "Vale (2025). Assignment timing.",
+      "version": "Classroom exercise v1",
+      "notices": "No notices in the fictional source pack.",
+      "search": "Compared the supplied full report with its record.",
+      "checked": "Fictional records only"
+    },
+    {
+      "id": "5",
+      "entry": "[5] Park. Workshop evaluation. 2025. Fictional course report.",
+      "work": "Report-5",
+      "identity": "confirmed",
+      "metadata": "consistent",
+      "record": "Park (2025). Workshop evaluation.",
+      "version": "Classroom exercise v1",
+      "notices": "No notices in the fictional source pack.",
+      "search": "Matched the record to the supplied catalogue. The report itself was unavailable.",
+      "checked": "Fictional records only"
+    }
+  ],
+  "history": [
+    {
+      "id": "F1",
+      "was": "Reference 8",
+      "now": "Reference 5",
+      "status": "open",
+      "reason": "Same work and claim. Only the citation number changed."
+    }
+  ],
+  "units": [
+    {
+      "id": "S1",
+      "kind": "sentence",
+      "at": "Introduction, paragraph 1, sentence 1",
+      "text": "Workshop attendees submitted earlier and received higher marks [4–5].",
+      "claims": [
+        {
+          "id": "A",
+          "claim": "Attendees submitted earlier.",
+          "need": "external",
+          "decision": "supported",
+          "finding": "Report 4 establishes the comparison. The use of 5 remains unchecked.",
+          "severity": "minor",
+          "remedy": "Place 4 with the timing comparison. Check whether 5 adds evidence.",
+          "checks": [
+            {
+              "type": "external",
+              "occurrence": "C4",
+              "group": "G1",
+              "marker": "[4–5]",
+              "ref": "4",
+              "access": "full text",
+              "inspection": "complete",
+              "support": "direct",
+              "locator": "Report 4, Table 1 and outcome definitions",
+              "evidence": "The recorded submission time was earlier among attendees."
+            },
+            {
+              "type": "external",
+              "occurrence": "C5",
+              "group": "G1",
+              "marker": "[4–5]",
+              "ref": "5",
+              "access": "metadata",
+              "inspection": "none",
+              "support": "unverified",
+              "evidence": "Catalogue record only."
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "claim": "Attendees received higher marks.",
+          "need": "external",
+          "decision": "unresolved",
+          "finding": "Report 4 cannot establish this. Report 5 is unavailable.",
+          "severity": "major",
+          "remedy": "Withhold the marks claim until verified.",
+          "checks": [
+            {
+              "type": "external",
+              "occurrence": "C4",
+              "group": "G1",
+              "marker": "[4–5]",
+              "ref": "4",
+              "access": "full text",
+              "inspection": "complete",
+              "support": "unsupported",
+              "locator": "Report 4, Table 1 and outcome definitions",
+              "evidence": "Only submission times were measured. Grades were absent."
+            },
+            {
+              "type": "external",
+              "occurrence": "C5",
+              "group": "G1",
+              "marker": "[4–5]",
+              "ref": "5",
+              "access": "metadata",
+              "inspection": "none",
+              "support": "unverified",
+              "evidence": "Catalogue record only."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "kind": "sentence",
+      "at": "Introduction, paragraph 1, sentence 2",
+      "text": "Vale measured submission times [4].",
+      "claims": [
+        {
+          "id": "C",
+          "claim": "Vale measured submission times.",
+          "need": "external",
+          "decision": "supported",
+          "finding": "The outcomes section defines this measure.",
+          "checks": [
+            {
+              "type": "external",
+              "occurrence": "C6",
+              "group": "G2",
+              "marker": "[4]",
+              "ref": "4",
+              "access": "full text",
+              "inspection": "complete",
+              "support": "direct",
+              "locator": "Report 4, Methods, Outcomes",
+              "evidence": "Vale recorded upload timestamps."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "kind": "sentence",
+      "at": "Introduction, paragraph 1, sentence 3",
+      "text": "Workshops also halve teaching costs.",
+      "claims": [
+        {
+          "id": "D",
+          "claim": "Workshops halve teaching costs.",
+          "need": "external",
+          "decision": "unresolved",
+          "finding": "No citation or cost data.",
+          "severity": "major",
+          "remedy": "Remove unless a suitable comparison is available.",
+          "checks": []
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "kind": "sentence",
+      "at": "Results, paragraph 1",
+      "text": "The next section presents our results.",
+      "claims": [
+        {
+          "id": "E",
+          "claim": "Section transition",
+          "need": "none",
+          "decision": "not applicable",
+          "finding": "No factual assertion.",
+          "checks": []
+        }
+      ]
+    },
+    {
+      "id": "T1",
+      "kind": "object",
+      "at": "Table 1, attendees, row 2",
+      "text": "Attendees analysed (n = 80)",
+      "claims": [
+        {
+          "id": "F",
+          "claim": "80 attendees were analysed.",
+          "need": "internal",
+          "decision": "contradicted",
+          "severity": "critical",
+          "finding": "The cell uses enrolment as the analysis count.",
+          "remedy": "Check the denominator and all derived percentages before submission.",
+          "checks": [
+            {
+              "type": "internal",
+              "source": "Fictional analysis file v2",
+              "access": "internal",
+              "inspection": "complete",
+              "support": "contradicted",
+              "locator": "Counts, row 2",
+              "evidence": "80 enrolled. Only 72 were analysed."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

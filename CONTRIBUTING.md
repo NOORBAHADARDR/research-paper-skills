@@ -19,6 +19,8 @@ Everything posted here is public. Use fictional inputs or material you have perm
 
 ## What to check
 
+For changes to the citation tools, run `python3 -B -m unittest discover -s tests -v` from a checkout of the repository. The [offline tests](https://github.com/NOORBAHADARDR/research-paper-skills/tree/main/tests) use the Python standard library. They cover document structure, DOI metadata and report consistency. Exercise the corresponding research judgements with fictional evidence as well.
+
 | Change | Useful evidence |
 | --- | --- |
 | Writing guidance | A short before and after passage. Check attribution, the author's intended meaning, denominators, units and uncertainty against the source. |

@@ -6,7 +6,7 @@ Use these defaults for new Word research papers and when formatting a complete m
 
 Follow the author's explicit instructions and any required template. For a named journal, consult the supplied guidance or check the journal's official instructions for the article type and submission stage. Apply each specified requirement and retain the defaults for unspecified settings. For example, a journal that requires double spacing and numbered citations changes those two settings. If guidance cannot be verified, use the known requirements and identify what remains unchecked.
 
-For a local edit, match the surrounding styles and leave unrelated formatting intact. When reformatting an existing paper, update its styles in place and preserve citation fields, tracked changes, equations, bookmarks, and cross-references.
+For an audit or review, inspect the supplied document read-only. Report proposed changes separately and skip all file changes, field refreshes and formatting fixes unless authorised. Follow [Citation audits](citation-audit.md) for tracked text and live references. For a local edit, match the surrounding styles and leave unrelated formatting intact. When reformatting an existing paper, preserve citation fields, comments, tracked changes, equations, bookmarks, and cross-references.
 
 ## Set up the document
 

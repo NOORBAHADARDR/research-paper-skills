@@ -18,6 +18,8 @@ For example, 240 enrolled students and 230 students with marks can both be corre
 
 ## Check reporting and submission requirements
 
+For a final scientific submission or resubmission review, run [Citation audits](citation-audit.md) on all supplied components in scope. Carry material unresolved findings and any limits on verification into the readiness decision. For a scoped format check, respect the narrower assignment. Report proposed fixes separately during read-only work.
+
 For a submission check, establish the venue, article type, review stage, and relevant study design. Record the official instructions and date checked, or identify the supplied version. Use the relevant reporting guideline and extensions when applicable. Distinguish requirements from suggestions. Preserve the author's defaults for unspecified settings.
 
 Map each material requirement to the manuscript section, table, figure, or supporting file. Use **reported**, **partial**, **missing**, **not applicable**, or **unverified**. Give the specific missing detail or reason for uncertainty. If only an excerpt is available, keep conclusions within that scope. Avoid a combined quality score.
@@ -26,7 +28,7 @@ For a revised figure, compare its source version with the actual export and the 
 
 Check word limits, required declarations, anonymous-review rules, supporting files, and consistency with the submission package. Never infer ethics approval, consent, contributor roles, funding, conflicts, data availability, or AI disclosures. Flag each unknown that affects submission.
 
-For an English Word manuscript with numbered figures, tables, or DOI links, run the [Word reference checker](../scripts/check_word_refs.py) when available. From the skill directory, use `python3 scripts/check_word_refs.py paper.docx`. It reads the body locally and reports candidate duplicate DOIs, numbering conflicts, and missing callouts or captions. Paragraph numbers count body paragraphs, including those in tables. Review ranges, translated labels, custom fields, and supplementary files separately. A syntax check cannot establish source identity or support. Use the companion figure skill to check placed artwork.
+For an English Word manuscript with references, figures or tables, run the [Word reference checker](../scripts/check_word_refs.py) when available. From the skill directory, use `python3 scripts/check_word_refs.py paper.docx`. Inspect the reported coverage, limitations, candidate matches and field warnings. Check the final Word reading, reference identities and claim support separately. Use the companion figure skill to check placed artwork.
 
 ## Give actionable feedback
 

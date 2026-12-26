@@ -6,17 +6,19 @@ authors:
   - family-names: "Bahadar"
     given-names: "Noor"
     website: "https://github.com/NOORBAHADARDR"
-version: "0.1.1"
-date-released: "2026-12-22"
+version: "0.2.0"
+date-released: "2026-12-26"
 license: Apache-2.0
 repository-code: "https://github.com/NOORBAHADARDR/research-paper-skills"
-url: "https://github.com/NOORBAHADARDR/research-paper-skills/releases/tag/v0.1.1"
+url: "https://github.com/NOORBAHADARDR/research-paper-skills/releases/tag/v0.2.0"
 abstract: >-
   Two AI skills for drafting and reviewing research manuscripts and creating
-  scientific figures. The project includes writing guides, Word templates,
-  plotting tools and worked examples with fictional data.
+  scientific figures. A citation audit tracks source identity, evidence for
+  individual claims and remaining gaps in coverage. The project includes
+  Word templates, plotting tools and worked examples with fictional data.
 keywords:
   - research writing
+  - citation auditing
   - scientific figures
   - manuscript preparation
   - research software

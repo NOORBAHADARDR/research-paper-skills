@@ -4,7 +4,7 @@
 
 For a language edit, keep citations attached to the same claims and preserve citation-manager fields or LaTeX keys. Flag visible inconsistencies. Do not imply you checked a source you did not read.
 
-When drafting from sources or auditing claims, track the evidence for each substantive assertion. A compact working record is useful for longer papers. Show it only when requested or when it helps the author resolve a problem.
+When drafting from sources, track the evidence for each substantive assertion. Show a compact working record when requested or useful. For a citation audit, suspected invented references or a final scientific review, apply [Citation audits](citation-audit.md). A full audit includes a searchable claim record and linked bibliography. Preserve an earlier finding when proposing a replacement.
 
 | Claim in the draft | Evidence and location | What the evidence supports | Action |
 | --- | --- | --- | --- |

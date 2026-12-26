@@ -1,19 +1,37 @@
 # Research Paper Skills
 
-Two AI skills for researchers who want to check what a manuscript claims and what its figures show.
+Two AI skills for researchers who want to check what a manuscript claims, what its sources support and what its figures show.
 
-**[Download v0.1.1](https://github.com/NOORBAHADARDR/research-paper-skills/releases/download/v0.1.1/Research-skills-kit.zip)** · [Set up your app](SETUP.md) · [Cite this project](CITATION.cff) · [Contribute](CONTRIBUTING.md) · **[Leave feedback](https://github.com/NOORBAHADARDR/research-paper-skills/issues/1)**
+**[Download v0.2.0](https://github.com/NOORBAHADARDR/research-paper-skills/releases/download/v0.2.0/Research-skills-kit.zip)** · [Set up your app](SETUP.md) · [Cite this project](CITATION.cff) · [Contribute](CONTRIBUTING.md) · **[Leave feedback](https://github.com/NOORBAHADARDR/research-paper-skills/issues/1)**
 
 I’d like to hear from researchers, students and reviewers. Try one of the examples below and leave a comment about the first thing you would keep or change. A sentence or two is enough.
 
 | Skill | What you can ask it to do |
 | --- | --- |
-| [Write a research paper](skills/write-research-paper/SKILL.md) | Decide whether a review question adds something new. Check an abstract against the results. Revise a paragraph in your voice. Prepare a Word manuscript. |
+| [Write a research paper](skills/write-research-paper/SKILL.md) | Design a review. Draft an abstract in your voice. Audit every citation against its claim. Prepare a Word manuscript. |
 | [Create research figures](skills/create-research-figures/SKILL.md) | Turn supplied estimates into an editable plot. Plan a review diagram. Check labels, uncertainty, captions and accessibility. |
+
+## New in v0.2.0 · Citation audits
+
+Can a genuine paper be the wrong citation? A real DOI can point to a different paper, and a correctly identified paper can support just one clause of a sentence. The [citation audit guide](skills/write-research-paper/references/citation-audit.md) checks each use and records which evidence was actually inspected.
+
+| What you need | What to ask for |
+| --- | --- |
+| Check for invented references | Match identifiers to publication records, check corrections and retractions, and explain unresolved identities. |
+| Revise a paragraph | Recheck changed claims and other passages affected by the same reference. |
+| Prepare for submission | Audit sentences, tables, figures, notes and supplements. Return a searchable record, linked bibliography and unresolved issues. |
+
+**Try this with fictional evidence.**
+
+> Audit this sentence without editing it. “Workshop attendees submitted earlier and received higher marks [4–5].” Report 4 measured submission times only and found earlier submissions among attendees. Report 5 is available only as a catalogue record. Use only this information. Which claim can stand, what did you check and what is still needed?
+
+The timing comparison has support. The marks claim remains unverified. A missing report tells us nothing about the direction of the effect. [Run a larger example](SETUP.md#try-the-citation-audit) with the [fictional audit record](skills/write-research-paper/assets/citation-audit-example.json) to see the difference between a supported claim and complete inspection.
+
+Standalone audits are read-only by default. The optional tools screen Word files, compare DOI metadata and turn recorded judgements into a filterable HTML report. They work locally by default. Online DOI lookup is opt-in. Live EndNote regeneration, source interpretation and submission decisions require separate checks.
 
 ## Try the same finding two ways
 
-Use the [text guide](https://github.com/NOORBAHADARDR/research-paper-skills/releases/download/v0.1.1/Research-workflows.txt) as an attachment in a chat, or install the skills using the [setup guide](SETUP.md). Start with this fictional university study. You can try either prompt on its own.
+Use the [text guide](https://github.com/NOORBAHADARDR/research-paper-skills/releases/download/v0.2.0/Research-workflows.txt) as an attachment in a chat, or install the skills using the [setup guide](SETUP.md). Start with this fictional university study. You can try either prompt on its own.
 
 ### 1. Does the abstract overstate the result?
 
@@ -49,7 +67,7 @@ The reference files credit the reporting standards and projects that informed th
 
 Noor Bahadar created Research Paper Skills. If you use these skills in your research, a paper or a course, please cite the version you used. Scholarly citation is voluntary. GitHub’s **Cite this repository** option uses [CITATION.cff](CITATION.cff) to provide APA and BibTeX citations.
 
-> Bahadar, N. (2026). *Research Paper Skills* (Version 0.1.1) [Computer software]. GitHub. [https://github.com/NOORBAHADARDR/research-paper-skills/releases/tag/v0.1.1](https://github.com/NOORBAHADARDR/research-paper-skills/releases/tag/v0.1.1)
+> Bahadar, N. (2026). *Research Paper Skills* (Version 0.2.0) [Computer software]. GitHub. [https://github.com/NOORBAHADARDR/research-paper-skills/releases/tag/v0.2.0](https://github.com/NOORBAHADARDR/research-paper-skills/releases/tag/v0.2.0)
 
 ## Licence and contributions
 
