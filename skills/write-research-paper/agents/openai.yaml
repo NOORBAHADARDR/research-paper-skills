@@ -1,4 +1,4 @@
 interface:
   display_name: "Research Paper Writing"
-  short_description: "Plan reviews, write research papers and audit citations"
+  short_description: "Draft papers and check results, claims and citations"
   default_prompt: "Use $write-research-paper to turn my notes and results into a manuscript that preserves my voice and flags unsupported claims."

@@ -1,4 +1,4 @@
 interface:
   display_name: "Research Figures"
-  short_description: "Create and check plots, BioRender diagrams and review figures"
+  short_description: "Create figures and verify panels against source data"
   default_prompt: "Use $create-research-figures to plan and draw a figure from my sources, check the science and accessibility, and write a caption and alt text."

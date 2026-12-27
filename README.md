@@ -2,16 +2,28 @@
 
 Two AI skills for researchers who want to check what a manuscript claims, what its sources support and what its figures show. [Setup instructions](SETUP.md) cover ChatGPT, Codex, Gemini, Antigravity and Claude Code. Available tools vary by platform.
 
-**[Download v0.2.1](https://github.com/NOORBAHADARDR/research-paper-skills/releases/download/v0.2.1/Research-skills-kit.zip)** · [Set up your app](SETUP.md) · [Cite this project](CITATION.cff) · [Contribute](CONTRIBUTING.md) · **[Leave feedback](https://github.com/NOORBAHADARDR/research-paper-skills/issues/1)**
+**[Download v0.3.0](https://github.com/NOORBAHADARDR/research-paper-skills/releases/download/v0.3.0/Research-skills-kit.zip)** · [Set up your app](SETUP.md) · [Cite this project](CITATION.cff) · [Contribute](CONTRIBUTING.md) · **[Leave feedback](https://github.com/NOORBAHADARDR/research-paper-skills/issues/1)**
 
 I’d like to hear from researchers, students and reviewers. Try one of the examples below and leave a comment about the first thing you would keep or change. A sentence or two is enough.
 
 | Skill | What you can ask it to do |
 | --- | --- |
-| [Write a research paper](skills/write-research-paper/SKILL.md) | Design a review. Draft an abstract in your voice. Audit every citation against its claim. Prepare a Word manuscript. |
-| [Create research figures](skills/create-research-figures/SKILL.md) | Turn supplied estimates into an editable plot. Plan a review diagram. Check labels, uncertainty, captions and accessibility. |
+| [Write a research paper](skills/write-research-paper/SKILL.md) | Design a review, draft a paper, test the strength of claims, audit citations and reconcile results in Word. |
+| [Create research figures](skills/create-research-figures/SKILL.md) | Build editable plots and diagrams. Check the data, intervals, labels and visible marks against the source. |
 
-## New in v0.2.1
+## New in v0.3.0
+
+A figure says 80 students. The analysis includes 62 who returned for follow-up. The mean is correct, but whose result is it? Both skills now check whether the population, units and comparison survive the move from an analysis to a paper.
+
+- **Check the active instructions.** Identify the selected skill, version and journal overrides. A local file check helps detect missing resources. Confirm the actual invocation in the app.
+- **Reconcile results.** Screen printed fractions and percentages. Check exclusions, paired estimates, denominators, changes and missing occurrences against an independent [results record](skills/write-research-paper/references/result-checks.md). Preserve the source when a value is uncertain.
+- **Question the conclusion.** The [claim review](skills/write-research-paper/references/claim-review.md) flags language about causation, equivalence, subgroups, mathematical proofs and universal effects for a reader to assess.
+- **Inspect the exported figure.** Compare [panel evidence](skills/create-research-figures/references/panel-evidence.md) with the intended cohort, point estimates and intervals. Supply measured bounds to flag overlapping or clipped marks.
+- **Run a separate final review.** Reopen the frozen output against the original sources. A private report records what was checked, what changed and what remains open. A file fingerprint flags a review tied to an earlier draft.
+
+**[Try the offline checks](SETUP.md#check-results-and-figures)** with fictional data. The supplied examples intentionally produce review findings. Only explicit patterns can be scanned directly. The other checks require a source record and independent observations. No helper reads meaning from an image or verifies that an app activated a skill.
+
+### Earlier safeguards retained
 
 A revised audit can look more complete even when a check has disappeared. In the fictional example below, two claims cite the same two reports. Remove the link between the first claim and the unread report. The number of claims and citation uses stays the same, yet the first claim now appears fully checked.
 
@@ -41,7 +53,7 @@ Standalone audits are read-only by default. The optional tools screen Word files
 
 ## Try the same finding two ways
 
-Use the [text guide](https://github.com/NOORBAHADARDR/research-paper-skills/releases/download/v0.2.1/Research-workflows.txt) as an attachment in a chat, or install the skills using the [setup guide](SETUP.md). Start with this fictional university study. You can try either prompt on its own.
+Use the [text guide](https://github.com/NOORBAHADARDR/research-paper-skills/releases/download/v0.3.0/Research-workflows.txt) as an attachment in a chat, or install the skills using the [setup guide](SETUP.md). Start with this fictional university study. You can try either prompt on its own.
 
 ### 1. Does the abstract overstate the result?
 
@@ -65,6 +77,10 @@ Supply the journal’s instructions, the evidence you are allowed to share and a
 
 Start with the [review planning worksheet](skills/write-research-paper/assets/review-design-worksheet.docx) or the [Word manuscript template](skills/write-research-paper/assets/manuscript.docx). The [abstract guide](skills/write-research-paper/references/abstracts.md) explains the editor and specialist checks. The [figure checklist](skills/create-research-figures/references/quality.md) covers evidence, visual accuracy and accessibility.
 
+## Test the tools
+
+Use the [setup guide](SETUP.md) for the optional dependencies and worked examples. From the root of the source repository run `python3 -B -m unittest discover -s tests` to run the [test suite](https://github.com/NOORBAHADARDR/research-paper-skills/tree/v0.3.0/tests). Check the summary for optional skips. Compare your download against the [release checksums](https://github.com/NOORBAHADARDR/research-paper-skills/releases/download/v0.3.0/SHA256SUMS.txt).
+
 ## Feedback and limitations
 
 This is a public preview. Tools and file support vary by app. Check the output against your own sources, data and journal policies before submission. The examples use fictional data. The skills cannot establish that a claim is true or substitute for expert review.
@@ -77,7 +93,7 @@ The reference files credit the reporting standards and projects that informed th
 
 Noor Bahadar created Research Paper Skills. If you use these skills in your research, a paper or a course, please cite the version you used. Scholarly citation is voluntary. GitHub’s **Cite this repository** option uses [CITATION.cff](CITATION.cff) to provide APA and BibTeX citations.
 
-> Bahadar, N. (2026). *Research Paper Skills* (Version 0.2.1) [Computer software]. GitHub. [https://github.com/NOORBAHADARDR/research-paper-skills/releases/tag/v0.2.1](https://github.com/NOORBAHADARDR/research-paper-skills/releases/tag/v0.2.1)
+> Bahadar, N. (2026). *Research Paper Skills* (Version 0.3.0) [Computer software]. GitHub. [https://github.com/NOORBAHADARDR/research-paper-skills/releases/tag/v0.3.0](https://github.com/NOORBAHADARDR/research-paper-skills/releases/tag/v0.3.0)
 
 ## Licence and contributions
 

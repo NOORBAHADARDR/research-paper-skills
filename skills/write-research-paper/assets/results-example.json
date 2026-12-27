@@ -1,0 +1,36 @@
+{
+  "sources": [
+    {
+      "id": "reading",
+      "where": "Imaginary study, complete-case analysis row A",
+      "outcome": "mean reading time",
+      "population": "returning learners",
+      "n": 62,
+      "unit": "minutes",
+      "comparator": "guided minus independent",
+      "value": -1.25,
+      "interval": [-1.8, -0.7],
+      "method": "95% bootstrap CI",
+      "time": "week 6",
+      "expected": ["abstract", "panel B", "discussion"]
+    }
+  ],
+  "reports": [
+    {
+      "id": "reading", "where": "abstract",
+      "outcome": "mean reading time", "population": "returning learners", "n": 62,
+      "unit": "minutes", "comparator": "guided minus independent", "value": -1.25,
+      "interval": [-1.8, -0.7], "method": "95% bootstrap CI", "time": "week 6"
+    },
+    {
+      "id": "reading", "where": "panel B",
+      "outcome": "mean reading time", "population": "all enrolled learners", "n": 80,
+      "unit": "minutes", "comparator": "guided minus independent", "value": -1.25,
+      "interval": [-1.8, -0.7], "method": "95% bootstrap CI", "time": "week 6"
+    }
+  ],
+  "checks": [
+    {"where": "flow diagram", "operation": "flow", "inputs": [80, 10, 8], "reported": 62, "basis": "Separate non-overlapping exclusions"},
+    {"where": "summary", "operation": "percent", "inputs": [31, 62], "reported": 55, "places": 0, "basis": "Readers completing the exercise among returning learners"}
+  ]
+}

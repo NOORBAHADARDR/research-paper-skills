@@ -1,0 +1,13 @@
+{
+  "frames": {"1A": [0, 0, 160, 60]},
+  "proof": [
+    {"panel": "1A", "id": "studio", "location": "Fictional proof, studio circle and caption",
+     "cohort": "Year five", "population": "paired respondents", "n": 52, "n_unit": "students",
+     "measure": "Mean score change", "comparator": "spring minus autumn", "unit": "points",
+     "estimate": 3.3, "interval": "95% bootstrap CI", "lower": 1.2, "upper": 5.3, "box": [61, 20, 71, 30]},
+    {"panel": "1A", "id": "lab", "location": "Fictional proof, lab square and caption",
+     "cohort": "Year five", "population": "paired respondents", "n": 51, "n_unit": "students",
+     "measure": "Mean score change", "comparator": "spring minus autumn", "unit": "points",
+     "estimate": 3.5, "interval": "95% bootstrap CI", "lower": 1.6, "upper": 5.6, "box": [65, 22, 75, 32]}
+  ]
+}

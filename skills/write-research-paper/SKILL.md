@@ -1,9 +1,15 @@
 ---
 name: write-research-paper
-description: "Plan, draft, revise, critique or format scholarly papers and reviews. Audit citations sentence by sentence, check suspected fabricated references, DOI mismatches, corrections and claim support. Draft and critically evaluate abstracts. Use for review design and novelty, author voice, APA 7, scientific notation, editable Word equations, figures, submission checks and reviewer responses."
+description: "Plan, draft, revise, critique or format scholarly papers and reviews. Reconcile numerical results and populations, review overstatement and audit citations sentence by sentence. Check suspected fabricated references, DOI mismatches, corrections and claim support. Draft and critically evaluate abstracts. Use for review design and novelty, author voice, APA 7, scientific notation, editable Word equations, figures, submission checks and reviewer responses."
+metadata:
+  version: "0.3.0"
 ---
 
 # Research paper writing
+
+Before substantive work, verify the selected skill and version (0.3.0), source access and journal or author overrides. Apply [Result checks and independent review](references/result-checks.md) to new or changed findings. For local checks use the [result checker](scripts/check_results.py) with `--preflight` from this skill folder. File presence alone cannot establish activation. If unavailable, follow the manual checks and record the limitation.
+
+For empirical writing, reconcile every headline number across the abstract, methods, results, tables, figures, discussion and supplements. Separate eligible, paired and subgroup samples. Check the strength of conclusions using [Scientific claim review](references/claim-review.md). The [claim screen](scripts/check_claims.py) flags English wording for review. Evaluate each cue in context.
 
 Help the author make a precise argument that a reader can check. Write for the intended disciplinary audience. Preserve the author's terminology, stance, and degree of certainty.
 
@@ -52,3 +58,5 @@ Follow explicit author instructions and supplied templates. When a journal is na
 Read the title, abstract, main evidence, and conclusion together when available. Resolve any drift in scope, direction, numbers, or certainty. For a full empirical draft, match the analyses described in Methods to their reported outcomes in both directions. Give new prose a final [editing pass](references/editing.md) for voice and precision. Preserve citation keys, equations, cross-references, and the requested document format. Check length against the actual limit.
 
 Lead with the requested text or review. Keep unresolved issues and substantive editorial changes in a short separate author note when needed. For a text-only request, omit unsupported additions and return clean prose. Leave placeholders only in an explicitly requested template or working draft. Never present incomplete sections or unverified references as ready for submission.
+
+Before handing off a complete paper or final audit, perform a separate read-only pass on the frozen output against the original sources. Follow the [final review procedure](references/result-checks.md#independent-final-pass). Report checked scope, discrepancies and unresolved evidence separately from the deliverable. Verify corrections after export. Respect requests for clean text or artwork only and limit a narrow edit to affected content.

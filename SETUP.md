@@ -1,10 +1,10 @@
 # Set up Research Paper Skills
 
-[Download the kit](https://github.com/NOORBAHADARDR/research-paper-skills/releases/download/v0.2.1/Research-skills-kit.zip) and extract it once. Review the instructions and scripts before using them. Choose one route for your app.
+[Download the kit](https://github.com/NOORBAHADARDR/research-paper-skills/releases/download/v0.3.0/Research-skills-kit.zip) and extract it once. Review the instructions and scripts before using them. Choose one route for your app.
 
 ## Try it without installing
 
-Attach [Research-workflows.txt](https://github.com/NOORBAHADARDR/research-paper-skills/releases/download/v0.2.1/Research-workflows.txt) to a chat that accepts text files. The same file is in the kit under `ChatGPT/`. In [ChatGPT Projects](https://help.openai.com/en/articles/10169521-projects-in-chatgpt) you can also add it as a project source. Send this instruction with one of the [fictional examples](https://github.com/NOORBAHADARDR/research-paper-skills#try-the-same-finding-two-ways).
+Attach [Research-workflows.txt](https://github.com/NOORBAHADARDR/research-paper-skills/releases/download/v0.3.0/Research-workflows.txt) to a chat that accepts text files. The same file is in the kit under `ChatGPT/`. In [ChatGPT Projects](https://help.openai.com/en/articles/10169521-projects-in-chatgpt) you can also add it as a project source. Send this instruction with one of the [fictional examples](https://github.com/NOORBAHADARDR/research-paper-skills#try-the-same-finding-two-ways).
 
 > Use Research-workflows.txt as the writing and figure guide for this request. Follow the supplied journal instructions. Tell me what you could verify and what still needs checking.
 
@@ -22,12 +22,42 @@ Copy one or both complete skill folders from `Local/` in the kit, or from `skill
 
 For example, a project installation for Codex has `.agents/skills/write-research-paper/SKILL.md`. Keep the scripts and reference files in that same skill folder. Open a new session and select the skill by name. In Codex, try `$write-research-paper` or `$create-research-figures`. In Claude Code, use `/write-research-paper` or `/create-research-figures`.
 
+### Confirm the active version
+
+In Antigravity, invoke `/write-research-paper` or `/create-research-figures` and inspect the selected skill in the conversation. In any host that exposes the active instructions, confirm the skill name, version 0.3.0, directory and available resources. If you see an older version, check for multiple project and global copies. For a text attachment, state which guide was supplied and which tools are available.
+
 ## Skill uploads
 
 Upload one skill at a time when the app and workspace support this feature. The outer kit contains several packages.
 
-- In [ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt), use the individual ZIP files in `ChatGPT/` if skill uploads are available. You can also download [writing](https://github.com/NOORBAHADARDR/research-paper-skills/releases/download/v0.2.1/write-research-paper.zip) and [figures](https://github.com/NOORBAHADARDR/research-paper-skills/releases/download/v0.2.1/create-research-figures.zip) separately.
+- In [ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt), use the individual ZIP files in `ChatGPT/` if skill uploads are available. You can also download [writing](https://github.com/NOORBAHADARDR/research-paper-skills/releases/download/v0.3.0/write-research-paper.zip) and [figures](https://github.com/NOORBAHADARDR/research-paper-skills/releases/download/v0.3.0/create-research-figures.zip) separately.
 - In [Gemini Apps](https://support.google.com/gemini/answer/18977944?hl=en), use the individual ZIP files in `Gemini/`. These put `SKILL.md` at the root. If imports are unavailable, try the text guide above.
+
+## Check results and figures
+
+Try this request after selecting one or both skills.
+
+> Review this draft and its figures without editing them. Identify the skill versions you can inspect and any journal overrides. Trace each headline estimate to the analysis population, denominator, comparator, time and source. Reconcile the abstract, tables, figures, captions and supplementary results. Reopen the exported file in a separate pass. Return a private review report with locations, checks performed and unresolved evidence.
+
+The new offline checks use Python 3.9 or later with its standard library. Run these commands from the root of the source repository. Each skill contains a standalone copy of the result checker.
+
+```sh
+python3 skills/write-research-paper/scripts/check_results.py --preflight
+python3 skills/create-research-figures/scripts/check_results.py --preflight
+python3 skills/write-research-paper/scripts/check_results.py --ledger skills/write-research-paper/assets/results-example.json --html sample-results.html
+python3 skills/create-research-figures/scripts/check_panel_evidence.py skills/create-research-figures/assets/panel-source.json skills/create-research-figures/assets/panel-proof.json
+```
+
+The first two commands verify the local files. The fictional results record has a population change, an omitted occurrence and an incorrect percentage. The fictional figure changes the sample size and has overlapping marks. These two examples exit 1 on purpose. Exit 0 means the checks performed returned no review flag. Exit 2 means the command could not run. Choose a new HTML filename on each run.
+
+For your own paper, substitute a local file you are permitted to inspect.
+
+```sh
+python3 skills/write-research-paper/scripts/check_results.py paper.docx
+python3 skills/write-research-paper/scripts/check_claims.py paper.docx --no-excerpts
+```
+
+The first command detects some numerical patterns and reports the file fingerprint. The second screens English wording. Neither can decide what the authors meant. Confirm the eligible denominator for each row. See the [results guide](skills/write-research-paper/references/result-checks.md) to prepare the independent source record, record justified denominator differences and run `--final`. The [figure guide](skills/create-research-figures/references/panel-evidence.md) explains how to record the actual exported marks and optional coordinates. Keep private records and reports outside public repositories.
 
 ## Try the citation audit
 

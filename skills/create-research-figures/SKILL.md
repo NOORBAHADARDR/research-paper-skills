@@ -1,9 +1,15 @@
 ---
 name: create-research-figures
-description: "Plan, create, revise and audit research figures. Use for BioRender illustrations, FigSmith reviews, pathways, graphical abstracts, review maps and frameworks, PRISMA diagrams, plots, scientific notation and formulas in labels, journal panels, scale bars, source and export comparisons, accessibility, captions and Word artwork."
+description: "Plan, create, revise and audit research figures. Use for BioRender illustrations, FigSmith reviews, pathways, graphical abstracts, review maps and frameworks, PRISMA diagrams, plots, scientific notation and formulas in labels, journal panels, scale bars, panel evidence, denominator and export comparisons, accessibility, captions and Word artwork."
+metadata:
+  version: "0.3.0"
 ---
 
 # Research figures
+
+Before substantive work, verify the selected skill and version (0.3.0), source access and journal or author overrides. Apply [Result checks and independent review](references/result-checks.md) to new or changed findings. For local checks use the [result checker](scripts/check_results.py) with `--preflight` from this skill folder. File presence alone cannot establish activation. If unavailable, follow the manual checks and record the limitation.
+
+Map each quantitative panel to its source, sample, comparator, unit, uncertainty and repeated manuscript claims. Recompute flow totals only after confirming the exclusion rules. Apply the same evidence standard to the caption and alt text. Keep observed data separate from causal or equivalence claims.
 
 Start with the question the reader should be able to answer. Inspect the supplied data, manuscript text, existing figures, and target journal instructions. Respect the author's scope, figure numbering, and output format. Check the journal's official artwork instructions when submission compliance matters. Apply its requirements to the settings it specifies.
 
@@ -12,6 +18,8 @@ Use [Journal composition](references/journals.md) before choosing the canvas, in
 ## Account for what reaches the figure
 
 Before transforming supplied material, identify the expected panels, series, groups or evidence cells from the source and requested scope. Keep the original intact. Compare the final rendering with that independent list and check the values, units, denominators, uncertainty and missingness within each item. Matching totals or agreement between a figure and its own caption can hide a substitution. Check the effect of filters, joins, grouping, axis limits and export on what readers see.
+
+For quantitative figures, follow [Panel evidence and visibility](references/panel-evidence.md). Carry each analysis population, counting unit and comparator through the plot and manuscript. Re-read the proof independently. Check overlapping marks, clipped intervals and subgroup labels at the smallest intended size. The [local panel checker](scripts/check_panel_evidence.py) compares source records with separately observed marks and optional measured bounds.
 
 Keep a short record of material exclusions or combinations and their reasons. If a requested element is skipped, refused, redacted, truncated or unreadable, identify the gap and consequence using safe labels and counts where known. Avoid guessing the cause or filling a gap with zero. Deliver the supported parts, mark affected comparisons incomplete and flag what needs review separately from the caption. Disclose scientifically relevant exclusions in the figure or caption as appropriate.
 
@@ -54,3 +62,5 @@ Use [Scientific and accessibility checks](references/quality.md) for final figur
 For final raster exports or Word manuscripts with embedded figures, use the local [artwork checker](scripts/check_artwork.py) when available. Follow the [delivery guide](references/delivery.md) to check the dimensions and effective resolution at the actual placement. Keep a record of how the plotted values and exported files relate to the original data.
 
 Compare each value, direction, denominator, interval, label, and panel reference with the input. Check the final exported file at print size for clipping, legibility, unit errors, and unexpected substitutions. For a manuscript, check the figure, caption, callout, and reported result together. Flag unresolved conflicts and distinguish a checked draft from artwork verified against a specific journal's requirements.
+
+Before handing off a complete figure or figure set or final audit, perform a separate read-only pass on the frozen output against the original sources. Follow the [final review procedure](references/result-checks.md#independent-final-pass). Report checked scope, discrepancies and unresolved evidence separately from the deliverable. Verify corrections after export. Respect requests for clean text or artwork only and limit a narrow edit to affected content.
